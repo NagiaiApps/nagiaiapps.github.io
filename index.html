@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagi Apps · Documentación de planta para ingenierías EPC y llave en mano</title>
+<meta name="description" content="Consultoría y software para ingenierías EPC y llave en mano: ordenamos la documentación de cada equipo y proveedor y generamos el dossier final en un clic. Calcula lo que te cuesta hoy y pide tu auditoría gratuita.">
+<meta property="og:title" content="Nagi Apps · El dossier de tu planta, en un clic">
+<meta property="og:description" content="Ordenamos la documentación de equipos y proveedores de tus proyectos y generamos el dossier final en un clic. Auditoría gratuita.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://nagiapps.es/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a43'/%3E%3Ccircle cx='10' cy='10' r='3.2' fill='%231f8a4c'/%3E%3Ccircle cx='22' cy='16' r='3.2' fill='%23fff'/%3E%3Ccircle cx='10' cy='22' r='3.2' fill='%23fff'/%3E%3Cpath d='M10 13v6M12.5 11.5l7 3.5' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+/* Sin fuentes externas ni cookies: la web no envía datos a terceros. */
+:root{color-scheme:light;--ink:#14181f;--muted:#5a6270;--line:#e4e7ec;--soft:#f5f7f9;--navy:#0f2a43;--accent:#1f8a4c;--accentSoft:rgba(31,138,76,.10);--warn:#b4561a;--warnSoft:rgba(180,86,26,.10)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,20px)}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em;color:var(--navy)}
+.logo span{color:var(--accent)}
+.bar nav{display:flex;gap:20px;align-items:center;font-size:15px}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;padding:12px 22px;border-radius:10px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.small{padding:8px 16px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--line)}
+.hero{padding:80px 0 64px;background:linear-gradient(180deg,var(--soft),#fff)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--accent);background:var(--accentSoft);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance;color:var(--navy)}
+.lead{font-size:clamp(18px,2.1vw,20px);color:var(--muted);max-width:56ch;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy);text-wrap:balance}
+.intro{color:var(--muted);max-width:62ch;margin:0 0 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:600;font-size:15px;margin-bottom:16px}
+.steps .card{background:var(--soft);border-color:transparent}
+.app{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 40px -18px rgba(15,42,67,.25);overflow:hidden;font-size:14px}
+.app-top{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.app-top i{width:10px;height:10px;border-radius:50%;background:#d6dbe1}
+.app-body{padding:16px 18px}
+.app-title{font-weight:600;color:var(--navy);margin-bottom:10px}
+.node{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;margin:3px 0}
+.node.l1{background:var(--soft);font-weight:600}
+.node.l2{margin-left:18px}
+.node.l3{margin-left:36px;color:var(--muted)}
+.ok{color:var(--accent);font-weight:600;white-space:nowrap}
+.miss{color:var(--warn);font-weight:600;white-space:nowrap}
+.app-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pill{font-size:12px;font-weight:600;background:var(--accent);color:#fff;padding:6px 10px;border-radius:8px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch}
+.ba .side{border-radius:16px;padding:24px;border:1px solid var(--line)}
+.ba .before{background:var(--soft)}
+.ba h3{margin:0 0 14px;font-size:18px}
+.scatter{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px dashed #b9c0ca;border-radius:10px;padding:8px 12px;font-size:14px;background:#fff;color:var(--muted)}
+.chip:nth-child(odd){transform:rotate(-2deg)}.chip:nth-child(3n){transform:rotate(2deg)}
+.arrow{align-self:center;font-size:32px;color:var(--accent);font-weight:700}
+.tree{font-size:15px}
+.tree .node{border:1px solid var(--line);background:#fff}
+.tree .node.l1{background:var(--navy);color:#fff;border-color:var(--navy)}
+.legend-s{font-size:14px;color:var(--muted);margin-top:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 40px;margin:0;padding:0;list-style:none}
+.feat li{padding:16px 0 16px 34px;border-bottom:1px solid var(--line);position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:23px;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+.feat b{display:block;font-weight:600}
+.feat li>span{color:var(--muted);font-size:16px}
+.tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accentSoft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.inputs{display:grid;gap:22px}
+.inputs label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.inputs small{display:block;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:4px}
+.field{display:flex;align-items:center;gap:12px}
+.field input[type=range]{flex:1;accent-color:var(--accent)}
+.field output{min-width:70px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.result{background:var(--navy);color:#fff;border-radius:16px;padding:28px}
+.result .big{font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.result .lbl{color:rgba(255,255,255,.72);font-size:15px;margin:2px 0 20px}
+.result .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15.5px}
+.result .row b{font-variant-numeric:tabular-nums;text-align:right}
+.result .btn{margin-top:20px;width:100%;text-align:center}
+.fine{font-size:13.5px;color:rgba(255,255,255,.6);margin:14px 0 0}
+.sector ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}
+.sector li{margin-bottom:4px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.person{text-align:center}
+.avatar{aspect-ratio:1;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.person b{display:block}
+.person span{color:var(--muted);font-size:14.5px}
+.person a{font-size:14px;color:var(--accent)}
+.quote{font-size:clamp(19px,2.2vw,22px);line-height:1.5;color:var(--navy);border-left:4px solid var(--accent);padding-left:22px;margin:28px 0 0}
+.trust{background:var(--navy);color:#fff;border-top:0}
+.trust h2{color:#fff}
+.trust .intro{color:rgba(255,255,255,.75)}
+.trust .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.trust .card p{color:rgba(255,255,255,.75)}
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:16px 36px 16px 0;position:relative;font-size:17.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;color:var(--accent);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--muted)}
+.final{text-align:center}
+.final .intro{margin:0 auto 32px}
+/* Huecos pendientes: solo se ven en el borrador (body.draft) */
+.ph,.ph-link{display:none!important}
+body.draft .ph{display:flex!important;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--warn);background:var(--warnSoft);color:var(--warn);border-radius:16px;padding:22px;font-size:14.5px;font-weight:600;min-height:110px;margin:28px 0 0}
+body.draft .ph-link{display:inline!important}
+body.draft .avatar:not(.has){border:2px dashed var(--warn)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media(max-width:860px){.hero-grid,.calc{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+@media(max-width:720px){.bar nav a:not(.btn){display:none}.hero{padding:52px 0 44px}section{padding:56px 0}}
+</style>
+</head>
+<body class="draft">
+
+<header class="top">
+<div class="wrap bar">
+<a class="logo" href="#" aria-label="Nagi Apps, inicio">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f2a43"/><circle cx="10" cy="10" r="3.2" fill="#1f8a4c"/><circle cx="22" cy="16" r="3.2" fill="#fff"/><circle cx="10" cy="22" r="3.2" fill="#fff"/><path d="M10 13v6M12.5 11.5l7 3.5" stroke="#fff" stroke-width="1.6"/></svg>
+<div>Nagi <span>Apps</span></div>
+</a>
+<nav>
+<a href="#problema">El problema</a>
+<a href="#calculadora">Calculadora</a>
+<a href="#como">Cómo trabajamos</a>
+<a href="#sectores">Sectores</a>
+<a href="#faq">Preguntas</a>
+<a class="btn small" href="#contacto">Reserva una llamada</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Para ingenierías EPC y llave en mano</span>
+<h1>El dossier de tu planta, en un clic.</h1>
+<p class="lead">Unimos cada equipo de la planta con su proveedor, su pedido y todos sus documentos. Sabes en todo momento qué te falta y sacas el dossier final y los listados en minutos, no en semanas.</p>
+<div class="cta">
+<a class="btn" href="https://calendar.app.google/22H4b2j5CcgmZA5b8" target="_blank" rel="noopener">Reserva una llamada de 30 min</a>
+<a class="btn ghost" href="#calculadora">Calcula lo que te cuesta hoy</a>
+</div>
+</div>
+<div class="app" role="img" aria-label="Ejemplo ilustrativo: una posición de planta con sus componentes y el estado de sus documentos">
+<div class="app-top"><i></i><i></i><i></i></div>
+<div class="app-body">
+<div class="app-title">Proyecto de ejemplo · Planta de procesado</div>
+<div class="node l1"><span>1.2 · Silo 3.000 L</span><span class="miss">1 falta</span></div>
+<div class="node l2"><span>Filtro de descompresión</span><span class="ok">2/2 ✓</span></div>
+<div class="node l3"><span>Certificado de material 3.1</span><span class="ok">✓</span></div>
+<div class="node l3"><span>Declaración CE</span><span class="ok">✓</span></div>
+<div class="node l2"><span>Cartuchos de filtración</span><span class="miss">1/2</span></div>
+<div class="node l3"><span>Certificado alimentario</span><span class="miss">Pedir al proveedor</span></div>
+<div class="node l2"><span>Fondo vibrante</span><span class="ok">2/2 ✓</span></div>
+<div class="app-foot"><span style="color:var(--muted)">Datos ficticios</span><span class="pill">Generar dossier</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<section id="problema">
+<div class="wrap">
+<h2>La documentación se come semanas de cada proyecto</h2>
+<p class="intro">En la mayoría de ingenierías la documentación de equipos y proveedores vive en Excel, Word, carpetas y correos. Cuando toca entregar, todo se hace a mano.</p>
+<div class="cards">
+<div class="card"><h3>Semanas para montar cada dossier</h3><p>Una o dos semanas de una persona solo para juntar certificados, manuales y pruebas de calidad de cada equipo.</p></div>
+<div class="card"><h3>Un departamento saturado</h3><p>Cuando el cliente reclama un documento de un proyecto ya entregado, la petición acaba en documentación, que pierde el día buscándolo.</p></div>
+<div class="card"><h3>Errores que salen caros</h3><p>Documentos caducados, equipos que no están en la planta o información de proveedores que el cliente nunca debió ver.</p></div>
+</div>
+</div>
+</section>
+
+<section id="antes-despues">
+<div class="wrap">
+<h2>De información repartida a todo unido</h2>
+<p class="intro">Organizamos la documentación como está organizada tu planta: cada posición, sus componentes y los documentos de cada componente.</p>
+<div class="ba">
+<div class="side before">
+<h3>Hoy</h3>
+<div class="scatter">
+<span class="chip">pedidos_v7_FINAL.xlsx</span>
+<span class="chip">Carpeta del servidor</span>
+<span class="chip">Correo del proveedor</span>
+<span class="chip">Listado de equipos.docx</span>
+<span class="chip">Certificados escaneados</span>
+<span class="chip">Excel de control documental</span>
+<span class="chip">Manuales en PDF</span>
+<span class="chip">"¿Quién tiene la última versión?"</span>
+</div>
+<p class="legend-s">Cada dato en un sitio distinto. Para saber qué falta, hay que revisarlo todo a mano.</p>
+</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="side tree">
+<h3>Con Nagi Apps</h3>
+<div class="node l1"><span>Posición de planta (TAG)</span></div>
+<div class="node l2"><span>Componente · proveedor · pedido</span></div>
+<div class="node l3"><span>Certificados, manuales, pruebas</span><span class="ok">✓ / falta</span></div>
+<div class="node l2"><span>Componente · proveedor · pedido</span></div>
+<div class="node l3"><span>Documentos con su versión</span><span class="ok">✓ / falta</span></div>
+<p class="legend-s">Una sola fuente. Lo que falta se ve al momento y el dossier sale de aquí.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="calculadora">
+<div class="wrap">
+<h2>¿Cuánto te cuesta hoy la documentación a mano?</h2>
+<p class="intro">Mueve los valores según tu caso. Es una estimación orientativa para hacerte una idea, no un presupuesto.</p>
+<div class="calc">
+<div class="inputs">
+<div><label for="h">Horas a la semana buscando, reclamando y ordenando documentos</label>
+<div class="field"><input id="h" type="range" min="2" max="60" step="1" value="12"><output id="ho" for="h"></output></div>
+<small>Sumando a todo el equipo: control documental, ingenieros y jefes de proyecto.</small></div>
+<div><label for="p">Proyectos entregados al año</label>
+<div class="field"><input id="p" type="range" min="1" max="40" step="1" value="6"><output id="po" for="p"></output></div></div>
+<div><label for="s">Semanas de una persona para montar cada dossier</label>
+<div class="field"><input id="s" type="range" min="0.5" max="4" step="0.5" value="1.5"><output id="so" for="s"></output></div>
+<small>Proyecto pequeño, alrededor de 1 semana; grande, alrededor de 2.</small></div>
+<div><label for="c">Coste por hora para la empresa</label>
+<div class="field"><input id="c" type="range" min="15" max="60" step="1" value="25"><output id="co" for="c"></output></div>
+<small>Un sueldo de 30.000-35.000 € brutos con la Seguridad Social sale por unos 23-26 € la hora.</small></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="big" id="total">—</div>
+<div class="lbl">al año en documentación hecha a mano</div>
+<div class="row"><span>Horas al año</span><b id="horas">—</b></div>
+<div class="row"><span>Equivale a</span><b id="jornadas">—</b></div>
+<div class="row"><span>Solo en montar dossiers</span><b id="dossier">—</b></div>
+<a class="btn" href="https://calendar.app.google/22H4b2j5CcgmZA5b8" target="_blank" rel="noopener">Ver cuánto de esto podemos quitarte</a>
+<p class="fine">Cálculo: horas semanales × 46 semanas + dossiers (semanas × 40 h × proyectos), por el coste por hora. Una jornada completa son unas 1.760 h al año.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="como">
+<div class="wrap">
+<h2>Cómo trabajamos</h2>
+<p class="intro">No te vendemos un programa para que te apañes. Lo dejamos montado con tu información y adaptado a cómo trabajáis.</p>
+<div class="cards steps">
+<div class="card"><span class="num">1</span><h3>Auditoría gratuita</h3><p>En una sesión de una hora y media vemos cómo tenéis la documentación y la base de datos. Te quedas un plan de la A a la Z, contrates o no.</p></div>
+<div class="card"><span class="num">2</span><h3>Ordenamos y cargamos</h3><p>Nosotros ordenamos vuestra información y la cargamos en el programa. Vuestro equipo no tiene que migrar nada.</p></div>
+<div class="card"><span class="num">3</span><h3>Todo bajo control</h3><p>Avisos de lo que falta, búsqueda en segundos y el dossier final o cualquier listado en un clic.</p></div>
+</div>
+</div>
+</section>
+
+<section id="programa">
+<div class="wrap">
+<h2>Qué hace el programa</h2>
+<p class="intro">Pensado por y para quien entrega plantas: cada función responde a algo que hoy se hace a mano.</p>
+<ul class="feat">
+<li><b>Organizado por equipo</b><span>Cada posición de la planta con sus componentes, proveedor, pedido y documentos.</span></li>
+<li><b>Aviso de lo que falta</b><span>Por proveedor y por equipo, para no llegar a la entrega con huecos.</span></li>
+<li><b>Dossier final en un clic</b><span>Ordenado por equipo y con índice, listo para entregar.</span></li>
+<li><b>Listados al momento</b><span>Equipos, instrumentos y certificados para inspecciones y manuales.</span></li>
+<li><b>Búsqueda en segundos</b><span>Por TAG, proveedor o número de serie, para responder a un inspector al instante.</span></li>
+<li><b>Control de versiones</b><span>Enviado, comentado y aprobado: nunca entregas un documento viejo.</span></li>
+<li><b>Usuarios y permisos</b><span>Registro de quién subió qué, como piden calidad y el cliente.</span></li>
+<li><b>Tu planta en 3D <span class="tag">Próximamente</span></b><span>Recorre la planta, pulsa cada equipo y mira si su documentación está en regla.</span></li>
+</ul>
+<div class="ph">Hueco para la DEMO: capturas o un vídeo/GIF de 10-20 segundos del programa con el caso de ejemplo, sin datos reales (los hace Lluc cuando el caso esté listo). Y una imagen de la planta 3D.</div>
+</div>
+</section>
+
+<section id="sectores">
+<div class="wrap">
+<h2>Conocemos la documentación de tu sector</h2>
+<p class="intro">Cada tipo de planta exige sus propios certificados. El programa se adapta a lo que pide cada cliente y cada proyecto.</p>
+<div class="cards">
+<div class="card sector"><h3>Alimentación y bebidas</h3><p>Plantas de procesado, envasado y almacenamiento.</p>
+<ul><li>Certificados de aptitud para contacto con alimentos (Reglamento CE 1935/2004)</li><li>Certificados de material y acabados de superficie</li><li>Manuales de limpieza y mantenimiento</li></ul></div>
+<div class="card sector"><h3>Química y farmacéutica</h3><p>Reactores, tanques, líneas de proceso y salas limpias.</p>
+<ul><li>Certificados de material 3.1 (EN 10204)</li><li>Equipos a presión (Directiva 2014/68/UE) y ATEX (2014/34/UE)</li><li>Documentación de cualificación y validación</li></ul></div>
+<div class="card sector"><h3>Oil &amp; gas y energía</h3><p>Instalaciones de proceso, almacenamiento y distribución.</p>
+<ul><li>Pruebas hidrostáticas y ensayos no destructivos</li><li>Equipos a presión y zonas ATEX</li><li>Trazabilidad de materiales y soldaduras</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="nosotros">
+<div class="wrap split">
+<div>
+<h2>Nacido dentro de una ingeniería</h2>
+<p class="intro" style="margin-bottom:18px">Somos Lluc y Cristian. Lluc es ingeniero y vivió el problema desde dentro, en el departamento de documentación de una ingeniería que entrega plantas llave en mano. Vio cuántas horas se iban en buscar, reclamar y montar documentos a mano, y creó el programa para resolverlo. Allí lo siguen usando: cuando él se fue, no hizo falta contratar a nadie para su puesto.</p>
+<p class="intro" style="margin:0">Cristian se encarga de que cada ingeniería lo tenga funcionando a su medida, desde la primera llamada hasta la puesta en marcha.</p>
+<p class="quote">No es un software genérico de gestión documental: está hecho por un ingeniero que ha montado dossiers a mano y sabe lo que cuesta.</p>
+</div>
+<div class="people">
+<div class="person"><div class="avatar has"><img src="img/lluc.jpg" alt="Lluc" width="300" height="300"></div><b>Lluc</b><span>Ingeniero · Producto y parte técnica</span><br><a href="https://www.linkedin.com/in/lluc-diaz-rosello" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="person"><div class="avatar has"><img src="img/cristian.jpg" alt="Cristian" width="300" height="300"></div><b>Cristian</b><span>Implantación y clientes</span><br><a href="#" class="ph-link">LinkedIn</a></div>
+</div>
+</div>
+<div class="wrap"><div class="ph">Falta el enlace al LinkedIn de Cristian.</div></div>
+</section>
+
+<section class="trust">
+<div class="wrap">
+<h2>Tus datos son tuyos</h2>
+<p class="intro">Trabajamos con documentación técnica y de proveedores, y la tratamos como lo que es: información confidencial.</p>
+<div class="cards">
+<div class="card"><h3>Acuerdo de confidencialidad</h3><p>Lo firmamos antes de ver un solo documento.</p></div>
+<div class="card"><h3>Código propio, sin IA</h3><p>El programa no usa inteligencia artificial. Solo cuando nosotros ordenamos y revisamos vuestros documentos, y únicamente si nos dais permiso, usamos IA; si no, lo hacemos a mano.</p></div>
+<div class="card"><h3>Acceso solo con permiso</h3><p>Entramos únicamente a lo que nos autorizáis, y la información sigue siendo vuestra.</p></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap faq">
+<h2>Preguntas frecuentes</h2>
+<p class="intro">Lo que más nos preguntan las ingenierías antes de empezar.</p>
+<details><summary>Ya nos apañamos con Excel. ¿Qué cambia?</summary><p>Con Excel cada departamento acaba con su versión y nadie sabe cuál es la buena. El dossier y los manuales se montan a mano y tardan semanas. Con el programa hay una sola fuente: ves al momento qué falta y el dossier sale en un clic.</p></details>
+<details><summary>Migrar toda nuestra información suena a un infierno.</summary><p>La migración la hacemos nosotros. En la auditoría vemos cómo tenéis la base de datos, la ordenamos y la cargamos. Vuestro equipo no tiene que pasar nada a mano.</p></details>
+<details><summary>Ya tenemos un ERP o un gestor documental.</summary><p>Un gestor documental guarda archivos. Nosotros ordenamos la información por equipo de la planta y generamos el dossier y los listados a partir de ella. En la auditoría vemos cómo encaja con lo que ya usáis.</p></details>
+<details><summary>¿Dónde están nuestros datos y quién los ve?</summary><p>Los datos siguen siendo vuestros. Firmamos un acuerdo de confidencialidad antes de acceder, entramos solo a lo que nos autorizáis y el programa es código propio, que funciona en vuestros ordenadores: los datos no pasan por servidores nuestros. El programa no usa inteligencia artificial. Solo cuando nosotros ordenamos y revisamos vuestros documentos, y únicamente si nos dais permiso, usamos IA; si no, lo hacemos a mano.</p></details>
+<details><summary>¿Se adapta a cómo quiere el dossier cada cliente?</summary><p>Sí. Cada cliente final pide el dossier a su manera. En la auditoría vemos vuestros formatos y adaptamos el programa a ellos.</p></details>
+<details><summary>¿Cuánto cuesta?</summary><p>Depende del volumen de proyectos y de cómo esté hoy vuestra información. Por eso empezamos con una auditoría gratuita: sales con un plan concreto y un precio cerrado, sin sorpresas.</p></details>
+<details><summary>¿Podemos probarlo antes de decidir?</summary><p>Sí. Hacemos una prueba con un proyecto que ya hayáis entregado: lo cargamos nosotros y, en una sesión con vosotros, sacamos su dossier en un clic para que comparéis con lo que os costó.</p></details>
+</div>
+</section>
+
+<section id="contacto" class="final">
+<div class="wrap">
+<h2>Hablemos 30 minutos</h2>
+<p class="intro">Nos cuentas cómo lleváis la documentación y te enseñamos el programa. Si encaja, agendamos la auditoría gratuita para ver vuestro caso al detalle. Sin compromiso.</p>
+<a class="btn" href="https://calendar.app.google/22H4b2j5CcgmZA5b8" target="_blank" rel="noopener">Elige día y hora</a>
+<p style="color:var(--muted);font-size:15px;margin-top:16px">¿Prefieres escribirnos? <a href="mailto:nagiAi.Apps@gmail.com?subject=Documentaci%C3%B3n%20de%20planta">nagiAi.Apps@gmail.com</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Nagi Apps · Documentación de planta para ingenierías · Barcelona</span>
+<span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a></span>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const eur=n=>fmt(n)+' €';
+function calc(){
+ const h=+$('h').value,p=+$('p').value,s=+$('s').value,c=+$('c').value;
+ $('ho').textContent=h+' h';$('po').textContent=p;$('so').textContent=s.toLocaleString('es-ES');$('co').textContent=c+' €';
+ const hDossier=s*40*p,hTot=h*46+hDossier,j=hTot/1760;
+ $('total').textContent=eur(hTot*c);
+ $('horas').textContent=fmt(hTot)+' h';
+ $('jornadas').textContent=j.toLocaleString('es-ES',{maximumFractionDigits:1})+(j<1.05?' persona a jornada completa':' personas a jornada completa');
+ $('dossier').textContent=eur(hDossier*c);
+}
+['h','p','s','c'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+</script>
+</body>
+</html>
