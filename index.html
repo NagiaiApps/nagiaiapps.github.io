@@ -67,6 +67,7 @@ h2{font-size:clamp(26px,3.6vw,40px);line-height:1.15;letter-spacing:-.015em;font
 .feat li{padding:16px 0 16px 34px;border-bottom:1px solid var(--line);position:relative}
 .feat li::before{content:"";position:absolute;left:0;top:23px;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
 .feat b{display:block;font-weight:600}
+.feat.one{grid-template-columns:1fr;gap:0;margin-top:18px}.feat.one li{padding:10px 0 10px 34px}.feat.one li::before{top:17px}
 .feat li>span{color:var(--muted);font-size:16px}
 .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accentSoft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
@@ -153,8 +154,8 @@ table.cmp{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;f
 .stage{position:sticky;top:84px;height:calc(100vh - 120px);max-height:640px;display:flex;align-items:center}
 .stage svg{width:100%;height:auto;max-height:100%}
 .steps-s{list-style:none;margin:0;padding:0}
-.steps-s li{min-height:62vh;display:flex;flex-direction:column;justify-content:center}
-.steps-s li:last-child{min-height:50vh}
+.steps-s li{min-height:42vh;display:flex;flex-direction:column;justify-content:center}
+.steps-s li:last-child{min-height:36vh}
 .steps-s .k{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 6px}
 .steps-s h3{margin:0 0 10px;font-size:24px;line-height:1.25;color:var(--navy)}
 .steps-s p{margin:0;color:var(--muted);max-width:42ch}
@@ -182,7 +183,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;f
 #pl[data-s="3"] .eqf.g{fill:#e7f3ec}#pl[data-s="3"] .eqf.o{fill:#f7ebe2}
 #pl[data-s="4"] .eqf,#pl[data-s="5"] .eqf{fill:#e7f3ec}
 #pl[data-s="5"] .dossier{opacity:1;transform:none}
-@media(max-width:860px){.scrolly{grid-template-columns:1fr;gap:0}.stage{top:64px;height:auto;max-height:none;background:#fff;padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}.stage svg{max-height:42vh}.steps-s li{min-height:55vh}}
+@media(max-width:860px){.scrolly{grid-template-columns:1fr;gap:0}.stage{top:64px;height:auto;max-height:none;background:#fff;padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}.stage svg{max-height:42vh}.steps-s li{min-height:40vh}}
 @media(prefers-reduced-motion:reduce){#pl *{transition:none!important}}
 /* Huecos pendientes: solo se ven en el borrador (body.draft) */
 .ph,.ph-link{display:none!important}
@@ -208,9 +209,9 @@ footer a{color:var(--muted)}
 </a>
 <nav>
 <a href="#problema">El problema</a>
-<a href="#como-funciona">Cómo funciona</a>
+<a href="#planta">Cómo funciona</a>
+<a href="#calculadora">Calculadora</a>
 <a href="#diferencia">Qué cambia</a>
-<a href="#para-quien">Para quién</a>
 <a href="#faq">Preguntas</a>
 <a class="btn small" href="#contacto">Reserva una llamada</a>
 </nav>
@@ -313,31 +314,21 @@ footer a{color:var(--muted)}
 <li data-s="1"><p class="k">Hoy</p><h3>Cada papel en un sitio</h3><p>Pedidos en un Excel, certificados en el servidor, manuales en el correo. Para saber qué falta hay que revisarlo todo a mano.</p></li>
 <li data-s="2"><p class="k">Lo ordenamos</p><h3>Cada documento en su equipo</h3><p>Cargamos vuestra información como está montada la planta: cada posición, sus componentes y los documentos de cada uno.</p></li>
 <li data-s="3"><p class="k">Lo ves</p><h3>Lo que falta salta a la vista</h3><p>Verde si el equipo está completo, naranja si le falta algo. Sin abrir un solo Excel.</p></li>
-<li data-s="4"><p class="k">Lo completas</p><h3>Reclamas y se pone en verde</h3><p>El correo al proveedor sale redactado. Cuando responde, arrastras el documento y el equipo se actualiza.</p></li>
-<li data-s="5"><p class="k">Lo entregas</p><h3>El dossier, en un clic</h3><p>Con todos los equipos en verde, el dossier final sale ordenado por equipo y con índice.</p></li>
+<li data-s="4"><p class="k">Lo completas</p><h3>Reclamas y se pone en verde</h3><p>El correo al proveedor sale redactado: lo copias y lo envías desde tu correo. Cuando responde, arrastras el documento, una persona de tu equipo lo revisa y el equipo se pone en verde.</p></li>
+<li data-s="5"><p class="k">Lo entregas</p><h3>El dossier, en un clic</h3><p>Ordenado por equipo, con índice y en el formato que pide tu cliente. Y si en un año alguien pide un certificado, lo encuentras por TAG, proveedor o número de serie en segundos.</p></li>
 </ol>
 </div>
 </div>
 </section>
-
-<section id="como-funciona">
+<section id="programa">
 <div class="wrap">
-<h2>Así funciona en un proyecto</h2>
-<p class="intro">Del pedido al proveedor hasta el dossier entregado, paso a paso. Con un equipo de ejemplo: el silo 1.2.</p>
-<ol class="flow">
-<li><span class="n" aria-hidden="true"></span><div><h3>Tu planta, ordenada por equipo</h3><p>Cargamos cada posición de la planta con sus componentes, el proveedor, el pedido y la lista de documentos que tiene que entregar cada uno. Lo hacemos nosotros, a partir de vuestros Excel y carpetas.</p></div>
-<div class="mock"><div class="row2"><b>1.2 · Silo 3.000 L</b><span>3 componentes</span></div><div class="row2"><span>Filtro de descompresión</span><span>Filtros Norte SL</span></div><div class="row2"><span>Cartuchos de filtración</span><span>Filtros Norte SL</span></div><div class="row2"><span>Fondo vibrante</span><span>Vibratec SA</span></div></div></li>
-<li><span class="n" aria-hidden="true"></span><div><h3>Ves qué falta sin revisar nada</h3><p>Cada documento está pedido, recibido, revisado o aprobado. El programa marca en naranja lo que falta, por equipo y por proveedor.</p></div>
-<div class="mock"><div class="row2"><span>Declaración CE</span><span class="ok">Aprobado</span></div><div class="row2"><span>Certificado de material 3.1</span><span class="ok">Aprobado</span></div><div class="row2"><span>Certificado de contacto con alimentos</span><span class="miss">Falta</span></div></div></li>
-<li><span class="n" aria-hidden="true"></span><div><h3>El correo al proveedor sale redactado</h3><p>Con lo que falta, el pedido y el equipo. Lo copias y lo envías tú desde tu correo, como siempre.</p></div>
-<div class="mock mail"><div class="hd">Para: <b>Filtros Norte SL</b><br>Asunto: <b>Documentación pendiente, pedido PO-2026-014</b></div>Buenos días:<br>Nos ponemos en contacto con ustedes para pedirles la documentación asociada al silo de Trevira de 3.000 L, correspondiente al pedido PO-2026-014. En concreto, necesitamos los siguientes documentos:<ul><li>Certificado de contacto con alimentos de los cartuchos de filtración</li></ul><span class="copy">Copiar correo</span></div></li>
-<li><span class="n" aria-hidden="true"></span><div><h3>Arrastras lo que te mandan</h3><p>Revisas la respuesta del proveedor y arrastras el documento al programa. Se coloca en su componente y se actualiza el estado del equipo.</p></div>
-<div class="mock drop"><span class="file">certificado_cartuchos.pdf</span><br>Suelta aquí el documento<br><span class="done">Colocado en 1.2 · Cartuchos de filtración</span></div></li>
-<li><span class="n" aria-hidden="true"></span><div><h3>Todo en verde: dossier en un clic</h3><p>Ordenado por equipo, con índice y en el formato que pide tu cliente. Y si en un año alguien pide un certificado, lo encuentras por TAG, proveedor o número de serie en segundos.</p></div>
-<div class="mock"><div class="row2"><b>Proyecto de ejemplo</b><span class="ok">12/12 equipos</span></div><div class="row2"><span>Dossier final con índice</span><span class="ok">Listo</span></div><div class="row2"><span>Listado de equipos e instrumentos</span><span class="ok">Listo</span></div></div></li>
-</ol>
-<p class="human">Ningún documento entra solo: una persona de tu equipo revisa cada uno antes de que cuente como entregado. Es lo que os pedirá calidad y vuestro cliente.</p>
-<p class="legend-s">Proveedores, pedidos y documentos de ejemplo.</p>
+<h2>Y además</h2>
+<ul class="feat">
+<li><b>Listados al momento</b><span>Equipos, instrumentos y certificados para inspecciones y manuales.</span></li>
+<li><b>Versiones y permisos</b><span>Enviado, comentado y aprobado, con registro de quién subió qué. Nunca entregas un documento viejo.</span></li>
+<li><b>Tu planta en 3D <span class="tag">Próximamente</span></b><span>Pulsa cada equipo de la planta y mira si su documentación está en regla.</span></li>
+</ul>
+<div class="ph">Hueco para la DEMO: capturas o un vídeo/GIF de 10-20 segundos del programa con datos ficticios (Lluc). Y, cuando esté, una imagen de la planta 3D.</div>
 </div>
 </section>
 
@@ -395,7 +386,7 @@ footer a{color:var(--muted)}
 <section id="como">
 <div class="wrap">
 <h2>Cómo trabajamos</h2>
-<p class="intro">No te vendemos un programa para que te apañes. Lo dejamos montado con tu información y adaptado a cómo trabajáis.</p>
+<p class="intro">No te dejamos un programa para que te apañes: lo dejamos montado con tu información.</p>
 <div class="cards steps">
 <div class="card"><span class="num">1</span><h3>Auditoría gratuita</h3><p>En una sesión de una hora y media vemos cómo tenéis la documentación y la base de datos. Te quedas un plan de la A a la Z, contrates o no.</p></div>
 <div class="card"><span class="num">2</span><h3>Ordenamos y cargamos</h3><p>Nosotros ordenamos vuestra información y la cargamos en el programa. Vuestro equipo no tiene que migrar nada.</p></div>
@@ -404,35 +395,6 @@ footer a{color:var(--muted)}
 </div>
 </section>
 
-<section id="programa">
-<div class="wrap">
-<h2>Qué hace el programa</h2>
-<p class="intro">Pensado por y para quien entrega plantas: cada función responde a algo que hoy se hace a mano.</p>
-<ul class="feat">
-<li><b>Organizado por equipo</b><span>Cada posición de la planta con sus componentes, proveedor, pedido y documentos.</span></li>
-<li><b>Aviso de lo que falta</b><span>Por proveedor y por equipo, para no llegar a la entrega con huecos.</span></li>
-<li><b>Dossier final en un clic</b><span>Ordenado por equipo y con índice, listo para entregar.</span></li>
-<li><b>Listados al momento</b><span>Equipos, instrumentos y certificados para inspecciones y manuales.</span></li>
-<li><b>Búsqueda en segundos</b><span>Por TAG, proveedor o número de serie, para responder a un inspector al instante.</span></li>
-<li><b>Control de versiones</b><span>Enviado, comentado y aprobado: nunca entregas un documento viejo.</span></li>
-<li><b>Usuarios y permisos</b><span>Registro de quién subió qué, como piden calidad y el cliente.</span></li>
-<li><b>Tu planta en 3D <span class="tag">Próximamente</span></b><span>Recorre la planta, pulsa cada equipo y mira si su documentación está en regla.</span></li>
-</ul>
-<div class="ph">Hueco para la DEMO: capturas o un vídeo/GIF de 10-20 segundos del programa con datos ficticios (Lluc). Y, cuando esté, una imagen de la planta 3D.</div>
-</div>
-</section>
-
-<section id="para-quien">
-<div class="wrap">
-<h2>Para ingenierías que entregan plantas llave en mano</h2>
-<p class="intro">Da igual lo que fabrique la planta. Trabajamos con ingenierías que se reconocen en estas tres cosas.</p>
-<div class="cards">
-<div class="card"><h3>Montáis la planta entera</h3><p>Diseñáis, compráis los equipos a varios proveedores y entregáis la planta funcionando al cliente.</p></div>
-<div class="card"><h3>Cada equipo trae sus papeles</h3><p>Certificados, declaraciones, manuales y pruebas que llegan de cada proveedor y hay que juntar, revisar y pedir cuando faltan.</p></div>
-<div class="card"><h3>Al final hay que entregar un dossier</h3><p>El cliente exige la documentación completa de su planta y hoy montarla os lleva semanas a mano.</p></div>
-</div>
-</div>
-</section>
 
 <section id="nosotros">
 <div class="wrap split">
@@ -440,7 +402,11 @@ footer a{color:var(--muted)}
 <h2>Nacido dentro de una ingeniería</h2>
 <p class="intro" style="margin-bottom:18px">Somos Lluc y Cristian. Lluc es ingeniero y vivió el problema desde dentro, en el departamento de documentación de una ingeniería que entrega plantas llave en mano. Vio cuántas horas se iban en buscar, reclamar y montar documentos a mano, y creó el programa para resolverlo. Allí lo siguen usando: cuando él se fue, no hizo falta contratar a nadie para su puesto.</p>
 <p class="intro" style="margin:0">Cristian se encarga de que cada ingeniería lo tenga funcionando a su medida, desde la primera llamada hasta la puesta en marcha.</p>
-<p class="quote">No es un software genérico de gestión documental: está hecho por un ingeniero que ha montado dossiers a mano y sabe lo que cuesta.</p>
+<ul class="feat one">
+<li><b>Acuerdo de confidencialidad</b><span>Lo firmamos antes de ver un solo documento.</span></li>
+<li><b>Acceso solo con permiso</b><span>Entramos solo a lo que nos autorizáis; los datos siguen siendo vuestros.</span></li>
+<li><b>Código propio, sin IA</b><span>El programa no usa IA. Nosotros solo la usamos al ordenar vuestros documentos y con vuestro permiso; si no, a mano.</span></li>
+</ul>
 </div>
 <div class="people">
 <div class="person"><div class="avatar has"><img src="img/lluc.jpg" alt="Lluc" width="300" height="300"></div><b>Lluc</b><span>Ingeniero · Producto y parte técnica</span><br><a href="https://www.linkedin.com/in/lluc-diaz-rosello" target="_blank" rel="noopener">LinkedIn</a></div>
@@ -449,27 +415,13 @@ footer a{color:var(--muted)}
 </div>
 </section>
 
-<section class="trust">
-<div class="wrap">
-<h2>Tus datos son tuyos</h2>
-<p class="intro">Trabajamos con documentación técnica y de proveedores, y la tratamos como lo que es: información confidencial.</p>
-<div class="cards">
-<div class="card"><h3>Acuerdo de confidencialidad</h3><p>Lo firmamos antes de ver un solo documento.</p></div>
-<div class="card"><h3>Código propio, sin IA</h3><p>El programa no usa inteligencia artificial. Solo cuando nosotros ordenamos y revisamos vuestros documentos, y únicamente si nos dais permiso, usamos IA; si no, lo hacemos a mano.</p></div>
-<div class="card"><h3>Acceso solo con permiso</h3><p>Entramos únicamente a lo que nos autorizáis, y la información sigue siendo vuestra.</p></div>
-</div>
-</div>
-</section>
-
 <section id="faq">
 <div class="wrap faq">
 <h2>Preguntas frecuentes</h2>
 <p class="intro">Lo que más nos preguntan las ingenierías antes de empezar.</p>
-<details><summary>Ya nos apañamos con Excel. ¿Qué cambia?</summary><p>Con Excel cada departamento acaba con su versión y nadie sabe cuál es la buena. El dossier y los manuales se montan a mano y tardan semanas. Con el programa hay una sola fuente: ves al momento qué falta y el dossier sale en un clic.</p></details>
+<details><summary>Ya usamos Excel, un ERP o un gestor documental.</summary><p>Esos sitios guardan archivos, pero cada uno a su manera y nadie sabe cuál es la versión buena. Nosotros ordenamos la información por equipo de la planta: ves al momento qué falta y el dossier sale en un clic. En la auditoría vemos cómo encaja con lo que ya usáis.</p></details>
 <details><summary>Migrar toda nuestra información suena a un infierno.</summary><p>La migración la hacemos nosotros. En la auditoría vemos cómo tenéis la base de datos, la ordenamos y la cargamos. Vuestro equipo no tiene que pasar nada a mano.</p></details>
-<details><summary>Ya tenemos un ERP o un gestor documental.</summary><p>Un gestor documental guarda archivos. Nosotros ordenamos la información por equipo de la planta y generamos el dossier y los listados a partir de ella. En la auditoría vemos cómo encaja con lo que ya usáis.</p></details>
 <details><summary>¿Dónde están nuestros datos y quién los ve?</summary><p>Los datos siguen siendo vuestros. Firmamos un acuerdo de confidencialidad antes de acceder, entramos solo a lo que nos autorizáis y el programa es código propio, que funciona en vuestros ordenadores: los datos no pasan por servidores nuestros. El programa no usa inteligencia artificial. Solo cuando nosotros ordenamos y revisamos vuestros documentos, y únicamente si nos dais permiso, usamos IA; si no, lo hacemos a mano.</p></details>
-<details><summary>¿Se adapta a cómo quiere el dossier cada cliente?</summary><p>Sí. Cada cliente final pide el dossier a su manera. En la auditoría vemos vuestros formatos y adaptamos el programa a ellos.</p></details>
 <details><summary>¿Cuánto cuesta?</summary><p>Depende del volumen de proyectos y de cómo esté hoy vuestra información. Por eso empezamos con una auditoría gratuita: sales con un plan concreto y un precio cerrado, sin sorpresas.</p></details>
 <details><summary>¿Podemos probarlo antes de decidir?</summary><p>Sí. Hacemos una prueba con un proyecto que ya hayáis entregado: lo cargamos nosotros y, en una sesión con vosotros, sacamos su dossier en un clic para que comparéis con lo que os costó.</p></details>
 </div>
