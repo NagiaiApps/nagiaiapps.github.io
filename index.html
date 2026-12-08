@@ -42,7 +42,11 @@ header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);bor
 .btn.small{padding:8px 16px;font-size:15px}
 .btn.ghost{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--navy)}
 .bar nav .btn.small{background:var(--navy)}
-.hero{padding:64px 0 56px;background:#fff}
+.hero{padding:56px 0 56px;background:#fff}
+.hero h1{max-width:20ch}.hero .lead{max-width:60ch}
+.demo{margin:40px 0 0}
+.demo video{cursor:pointer;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 40px rgba(19,41,61,.10)}
+.demo figcaption{margin-top:12px;font-size:14.5px;color:var(--muted)}
 .iso{width:100%;height:auto;display:block}
 .hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
 h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 22px;text-wrap:balance;color:var(--navy)}
@@ -205,9 +209,135 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted)}
 @media(max-width:860px){.hero-grid,.calc{grid-template-columns:1fr}}
 @media(max-width:720px){.bar nav a:not(.btn){display:none}.hero{padding:52px 0 44px}section{padding:56px 0}}
+
+/* Detalles: papel de plano, cajetín y bandas */
+:root{--grid:rgba(19,41,61,.055);--tint:#f3f6f9}
+.hero{position:relative;background:
+ linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),
+ repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 28px),
+ repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px),#fff}
+.hero h1{position:relative}
+.demo{position:relative}
+.demo video{box-shadow:0 30px 60px -30px rgba(19,41,61,.35)}
+.cajetin{display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr;margin:0;border:1px solid var(--navy);border-radius:0 0 14px 14px;background:#fff;font-size:14.5px;color:var(--ink);overflow:hidden}
+.cajetin>div{padding:10px 16px;border-left:1px solid var(--navy)}
+.cajetin>div:first-child{border-left:0}
+.cajetin span{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+@media(max-width:720px){.cajetin{grid-template-columns:1fr 1fr}.cajetin .cj-main{grid-column:1/-1;border-bottom:1px solid var(--navy)}.cajetin>div:nth-child(2){border-left:0}.cajetin>div:nth-child(4){display:none}}
+.proof{background:var(--navy);color:#fff;padding:34px 0}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.proof-grid>div{padding:4px 28px;border-left:1px solid rgba(255,255,255,.16)}
+.proof-grid>div:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;color:#fff}
+.proof b::after{content:"";display:block;width:28px;height:3px;background:var(--accent);margin:12px 0 10px}
+.proof span{color:rgba(255,255,255,.75);font-size:15.5px;line-height:1.5}
+@media(max-width:720px){.proof-grid{grid-template-columns:1fr;gap:22px}.proof-grid>div{border-left:0;padding:0}}
+section.tint{background:var(--tint);border-top:0}
+section.blueprint{border-top:0;background:
+ repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 28px),
+ repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px),var(--tint)}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.extras{grid-template-columns:1fr}}
+.extra{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 16px 32px -24px rgba(19,41,61,.35)}
+.extra h3{margin:18px 0 8px;font-size:19px;line-height:1.3}
+.extra p{margin:0;color:var(--muted);font-size:16px}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center}
+.ico svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.extra.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.extra.dark h3{color:#fff}.extra.dark p{color:rgba(255,255,255,.75)}
+.extra.dark .ico{background:rgba(255,255,255,.1)}.extra.dark .ico svg{stroke:#7fd3a2}
+.extra.dark .tag{background:rgba(127,211,162,.18);color:#9fe0b9}
+.phase .cost{background:#fff;box-shadow:inset 0 0 0 1px var(--warnSoft)}
+.phases::before{background:#d7dee6}
+.phase::before{background:var(--tint)}
+.steps .card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 16px 32px -26px rgba(19,41,61,.4)}
+.result{box-shadow:0 30px 60px -30px rgba(19,41,61,.55)}
+.cmp-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.cmp thead .us{background:var(--accent);color:#fff;border-bottom-color:var(--accent)}
+.avatar img{box-shadow:0 16px 32px -20px rgba(19,41,61,.5)}
+section.dark-band{border-top:0;color:#fff;background:
+ repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 28px),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 28px),var(--navy)}
+.dark-band h2{color:#fff}.dark-band .intro{color:rgba(255,255,255,.78)}
+.dark-band .mailto{color:rgba(255,255,255,.7);font-size:15px;margin-top:16px}
+.dark-band .mailto a{color:#9fe0b9}
+.btn{transition:transform .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* Mapa del proceso */
+#planta{border-top:0}
+.mapa{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:56px;position:relative;align-items:center}
+.mapa .col{display:flex;flex-direction:column;gap:14px;position:relative}
+.col-t{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 2px}
+.nd{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45;box-shadow:0 12px 26px -22px rgba(19,41,61,.45)}
+.nd b{display:block;font-size:16px;color:var(--navy);margin-bottom:2px}
+.nd span{color:var(--muted)}
+.nd.in{border-left:4px solid #8aa0b6}
+.nd.out{border-left:4px solid var(--accent)}
+.core{background:var(--navy);border-radius:20px;padding:20px;gap:10px}
+.core .col-t{color:rgba(255,255,255,.7)}
+.core .nd{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none;padding-left:52px}
+.core .nd b{color:#fff}.core .nd span{color:rgba(255,255,255,.72)}
+.core .nd i{position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+.core .nd.warn i{background:var(--warn)}
+.core .nd+.nd::before{content:"";position:absolute;left:26px;top:-11px;width:2px;height:10px;background:rgba(255,255,255,.25)}
+.mapa .col:not(.core)+.core::before,.core+.col::before{content:"";position:absolute;top:50%;width:40px;height:2px;background:var(--navy)}
+.mapa .col:not(.core)+.core::before{left:-48px}
+.core+.col::before{left:-48px}
+.mapa .col:not(.core)+.core::after,.core+.col::after{content:"";position:absolute;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid var(--navy)}
+.mapa .col:not(.core)+.core::after{left:-10px}
+.core+.col::after{left:-10px}
+.mapa-nota{margin:28px 0 0;font-size:15.5px;color:var(--ink);display:flex;gap:10px;align-items:center}
+.mapa-nota::before{content:"";flex:none;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg) translateY(-3px)}
+@media(max-width:860px){.mapa{grid-template-columns:1fr;gap:40px}
+ .mapa .col:not(.core)+.core::before,.core+.col::before{left:calc(50% - 1px);top:-32px;width:2px;height:22px}
+ .mapa .col:not(.core)+.core::after,.core+.col::after{left:calc(50% - 6px);top:-12px;border:6px solid transparent;border-top:8px solid var(--navy)}}
+.proof-one{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.proof-one b{font-size:clamp(34px,4.4vw,48px);line-height:1;letter-spacing:-.02em;color:#fff;padding-right:28px;border-right:3px solid var(--accent)}
+.proof-one b::after{display:none}
+.proof-one span{color:rgba(255,255,255,.85);font-size:clamp(18px,2.2vw,22px)}
+@media(max-width:560px){.proof-one b{border-right:0;padding-right:0}}
+
+/* Animaciones (desactivadas si el sistema pide menos movimiento) */
+@media(prefers-reduced-motion:no-preference){
+ .js .hero h1,.js .hero .lead,.js .hero .cta,.js .demo{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+ .js .hero .lead{animation-delay:.12s}.js .hero .cta{animation-delay:.24s}.js .demo{animation-delay:.4s}
+ @keyframes up{to{opacity:1;transform:none}}
+ header.top{transition:box-shadow .3s}
+ header.top.scrolled{box-shadow:0 8px 24px -16px rgba(19,41,61,.35)}
+ /* Franja 1 clic: la raya verde se dibuja y aparece un clic */
+ .js .proof-one b{border-right-color:transparent;transition:border-color .1s .5s}
+ .js .proof-one span{opacity:0;transform:translateX(-12px);transition:opacity .6s .35s,transform .6s .35s}
+ .js .proof.in .proof-one b{border-right-color:var(--accent)}
+ .js .proof.in .proof-one span{opacity:1;transform:none}
+ .proof-one b{position:relative}
+ .js .proof.in .proof-one b::before{content:"";position:absolute;left:-14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;border:2px solid var(--accent);animation:ping 1.6s .9s ease-out 2}
+ @keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(3.2);opacity:0}}
+ /* Mapa: entra por columnas, los pasos se encienden y las flechas laten */
+ .js .mapa .nd,.js .mapa .col-t{opacity:0;transform:translateY(14px);transition:opacity .5s var(--d,0s),transform .5s var(--d,0s)}
+ .js .mapa .core{opacity:0;transform:scale(.97);transition:opacity .6s .5s,transform .6s .5s}
+ .js .mapa.in .nd,.js .mapa.in .col-t,.js .mapa.in .core{opacity:1;transform:none}
+ .js .mapa.in .core .nd i{animation:lit 3.2s var(--l,0s) infinite}
+ @keyframes lit{0%,100%{box-shadow:0 0 0 0 rgba(31,138,76,0)}8%{box-shadow:0 0 0 6px rgba(31,138,76,.35)}20%{box-shadow:0 0 0 10px rgba(31,138,76,0)}}
+ .js .mapa.in .col:not(.core)+.core::before,.js .mapa.in .core+.col::before{background:linear-gradient(90deg,var(--navy) 0 40%,var(--accent) 40% 60%,var(--navy) 60%) 0 0/250% 100%;animation:flow 1.8s linear infinite}
+ @keyframes flow{from{background-position:100% 0}to{background-position:0 0}}
+ /* Tarjetas que entran al bajar */
+ .js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--d,0s),transform .6s var(--d,0s)}
+ .js .rv.in{opacity:1;transform:none}
+ /* Línea del problema que se dibuja */
+ .js .phases::before{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+ .js .phases.in::before{transform:none}
+ .extra,.steps .card{transition:transform .25s,box-shadow .25s}
+ .extra:hover,.steps .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(19,41,61,.5)}
+ .extra .ico svg{transition:transform .35s}
+ .extra:hover .ico svg{transform:scale(1.12) rotate(-4deg)}
+}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 
 <header class="top">
 <div class="wrap bar">
@@ -216,8 +346,8 @@ footer a{color:var(--muted)}
 <div>Nagi <span>Apps</span></div>
 </a>
 <nav>
-<a href="#problema">El problema</a>
 <a href="#planta">Cómo funciona</a>
+<a href="#problema">El problema</a>
 <a href="#calculadora">Calculadora</a>
 <a href="#diferencia">Qué cambia</a>
 <a href="#faq">Preguntas</a>
@@ -228,7 +358,7 @@ footer a{color:var(--muted)}
 
 <main>
 <div class="hero">
-<div class="wrap hero-grid">
+<div class="wrap">
 <div>
 <h1>Mira tu planta y sabrás qué documento falta en cada equipo.</h1>
 <p class="lead">Para ingenierías EPC y llave en mano. Unimos cada equipo con su proveedor, su pedido y sus documentos. Lo que falta se ve al momento y el dossier final sale en un clic.</p>
@@ -237,41 +367,60 @@ footer a{color:var(--muted)}
 <a class="btn ghost" href="#calculadora">Calcula lo que te cuesta hoy</a>
 </div>
 </div>
-<svg class="iso" viewBox="0 0 760 600" role="img" aria-label="Ejemplo ilustrativo: planta en perspectiva con tres equipos y el estado de su documentación">
-<g fill="none" stroke="#13293d" stroke-width="1.6" stroke-linejoin="round">
-<path d="M380 560L60 375 380 190 700 375z" stroke="#d5dde5" fill="#f7f9fb"/>
-<ellipse cx="235" cy="330" rx="55" ry="32" fill="#fff"/>
-<path d="M180 160h110v170H180z" fill="#fff" stroke="none"/>
-<path d="M180 160v170M290 160v170"/>
-<ellipse cx="235" cy="160" rx="55" ry="32" fill="#fff"/>
-<path d="M235 128v-30"/>
-<path d="M430 250l90 52 90-52-90-52z" fill="#fff"/>
-<path d="M430 250v80l90 52v-80zM610 250v80l-90 52v-80z" fill="#fff"/>
-<path d="M290 245c60 0 80 30 140 30"/>
-<path d="M520 382c0 40-40 70-110 90"/>
-<path d="M330 430l40 23 40-23-40-23z" fill="#fff"/>
-<path d="M330 430v34l40 23v-34zM410 430v34l-40 23v-34z" fill="#fff"/>
-</g>
-<g font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600">
-<line x1="235" y1="98" x2="235" y2="60" stroke="#13293d" stroke-width="1.2"/>
-<rect x="140" y="24" width="190" height="36" rx="18" fill="#fff" stroke="#1f8a4c" stroke-width="2"/>
-<circle cx="161" cy="42" r="8" fill="#1f8a4c"/>
-<text x="178" y="48" fill="#13293d">1.2 Silo · 5/5</text>
-<line x1="520" y1="198" x2="560" y2="142" stroke="#13293d" stroke-width="1.2"/>
-<rect x="488" y="106" width="252" height="36" rx="18" fill="#fff" stroke="#b4561a" stroke-width="2"/>
-<circle cx="509" cy="124" r="8" fill="#b4561a"/>
-<text x="526" y="130" fill="#13293d">2.1 Cartuchos · falta 1</text>
-<line x1="370" y1="487" x2="330" y2="520" stroke="#13293d" stroke-width="1.2"/>
-<rect x="120" y="520" width="232" height="36" rx="18" fill="#fff" stroke="#1f8a4c" stroke-width="2"/>
-<circle cx="141" cy="538" r="8" fill="#1f8a4c"/>
-<text x="158" y="544" fill="#13293d">3.1 Fondo vibrante · 2/2</text>
-<text x="740" y="592" text-anchor="end" font-weight="400" font-size="14" fill="#6a7a8a">Datos ficticios</text>
-</g>
-</svg>
+<figure class="demo">
+<video id="demo" src="video/demo-valvula.mp4" poster="video/demo-valvula.jpg" muted loop playsinline preload="metadata" title="Pulsa para pausar o reanudar" aria-label="Demo del programa: una válvula de un proyecto de ejemplo, de la fila de compras al correo al proveedor"></video>
+
+</figure>
+
 </div>
 </div>
 
-<section id="problema">
+
+<div class="proof">
+<div class="wrap proof-one">
+<b>1 clic</b><span>para sacar el dossier final, en vez de semanas montándolo a mano.</span>
+</div>
+</div>
+<section id="planta">
+<div class="wrap">
+<h2>De lo que ya tenéis al dossier final</h2>
+<p class="intro">Lo que hace el programa con la documentación de cada proyecto, paso a paso. Es lo que acabas de ver en el vídeo con una válvula, pero con todos los componentes a la vez.</p>
+<div class="mapa">
+<div class="col">
+<p class="col-t">Lo que ya tenéis</p>
+<div class="nd in"><b>Control de compras</b><span>El Excel con cada pedido y cada componente.</span></div>
+<div class="nd in"><b>Diagrama de la planta</b><span>Dónde va cada equipo: su posición, su zona y su línea.</span></div>
+<div class="nd in"><b>Documentos de proveedores</b><span>Los PDF que ya tenéis en carpetas y correos.</span></div>
+</div>
+<div class="col core">
+<p class="col-t">Lo que hace el programa</p>
+<div class="nd"><i>1</i><b>Ordena cada componente</b><span>Por posición de planta, con su proveedor y su pedido.</span></div>
+<div class="nd"><i>2</i><b>Decide qué documentos necesita, y por qué</b><span>Si está en zona ATEX, si toca alimento, si es un equipo a presión…</span></div>
+<div class="nd"><i>3</i><b>Vincula lo que ya existe</b><span>Encuentra cada PDF y lo coloca en su componente.</span></div>
+<div class="nd warn"><i>4</i><b>Detecta lo que falta</b><span>Por componente y por proveedor, antes de que llegue la entrega.</span></div>
+</div>
+<div class="col">
+<p class="col-t">Lo que sale</p>
+<div class="nd out"><b>Listado de componentes</b><span>Cada fila con el enlace a su documentación.</span></div>
+<div class="nd out"><b>Un correo para cada proveedor</b><span>Con solo lo que falta. Lo revisas y lo envías tú.</span></div>
+<div class="nd out"><b>Dossier final en un clic</b><span>Ordenado por equipo, con índice y en el formato de tu cliente.</span></div>
+</div>
+</div>
+<p class="mapa-nota">Ningún documento cuenta como entregado sin que una persona de tu equipo lo revise.</p>
+</div>
+</section>
+<section id="programa" class="blueprint">
+<div class="wrap">
+<h2>Y además</h2>
+<p class="intro">Lo que el programa hace por vosotros cuando el dossier ya está entregado.</p>
+<div class="extras">
+<div class="extra"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 11h12M10 16h12M10 21h8"/></svg></div><h3>Listados al momento</h3><p>Equipos, instrumentos y certificados, listos para una inspección o para los manuales.</p></div>
+<div class="extra"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h12l6 6v16H8z"/><path d="M20 5v6h6"/><path d="M12 19l3 3 6-7"/></svg></div><h3>Versiones y permisos</h3><p>Enviado, comentado y aprobado, con registro de quién subió qué. Nunca entregas un documento viejo.</p></div>
+<div class="extra dark"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l11 6.5-11 6.5L5 10.5z"/><path d="M5 10.5v12L16 29V17M27 10.5v12L16 29"/></svg></div><h3>Tu planta en 3D <span class="tag">Próximamente</span></h3><p>Pulsa cada equipo de la planta y mira si su documentación está en regla.</p></div>
+</div>
+</div>
+</section>
+<section id="problema" class="tint">
 <div class="wrap">
 <h2>La documentación se come semanas de cada proyecto</h2>
 <p class="intro">En la mayoría de ingenierías vive en Excel, Word, carpetas y correos. Y duele en tres momentos de cada proyecto.</p>
@@ -280,63 +429,6 @@ footer a{color:var(--muted)}
 <div class="phase"><p class="when">En la entrega</p><h3>Montar el dossier a mano</h3><p>Juntar, ordenar e indexar los documentos de cada equipo como lo pide el cliente. Y descubrir a última hora que falta uno o que está en una versión vieja.</p><span class="cost">1 o 2 semanas de una persona</span></div>
 <div class="phase"><p class="when">Después de entregar</p><h3>Encontrar un papel de hace meses</h3><p>El cliente o un inspector pide el certificado de un equipo de un proyecto ya cerrado. Alguien deja lo que estaba haciendo para buscarlo entre carpetas.</p><span class="cost">Un día perdido cada vez</span></div>
 </div>
-</div>
-</section>
-
-<section id="planta">
-<div class="wrap">
-<h2>De papeles sueltos a una planta en verde</h2>
-<p class="intro">Baja despacio y mira qué pasa con la documentación de una planta de ejemplo.</p>
-<div class="scrolly">
-<div class="stage"><svg id="pl" data-s="1" viewBox="0 0 760 620" role="img" aria-label="Planta de ejemplo que se ordena paso a paso: papeles sueltos, equipos ordenados, estado de la documentación y dossier listo">
-<path d="M380 580L50 390 380 200 710 390z" fill="#f7f9fb" stroke="#d5dde5" stroke-width="1.6"/>
-<g fill="none" stroke="#13293d" stroke-width="1.8" stroke-linejoin="round">
-<path class="eqf g" d="M175 170h120v170H175z" fill="#fff" stroke="none"/>
-<ellipse class="eqf g" cx="235" cy="340" rx="60" ry="34" fill="#fff" stroke="none"/>
-<path class="eq" pathLength="1" d="M175 170v170a60 34 0 0 0 120 0V170"/>
-<ellipse class="eq" pathLength="1" cx="235" cy="170" rx="60" ry="34" fill="#fff"/>
-<path class="eqf o" d="M440 262l90 52 90-52v84l-90 52-90-52z" fill="#fff" stroke="none"/>
-<path class="eq" pathLength="1" d="M440 262l90 52 90-52-90-52zM440 262v84l90 52 90-52v-84M530 314v84"/>
-<path class="eqf o" d="M320 452l50 29 50-29v36l-50 29-50-29z" fill="#fff" stroke="none"/>
-<path class="eq" pathLength="1" d="M320 452l50 29 50-29-50-29zM320 452v36l50 29 50-29v-36M370 481v36"/>
-<path class="eq" pathLength="1" d="M295 255c60 0 85 32 145 32"/>
-<path class="eq" pathLength="1" d="M530 398c0 40-45 66-120 78"/>
-</g>
-<g font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="500" fill="#13293d">
-<g class="paper" style="transform:translate(-40px,-30px) rotate(-6deg)"><rect x="110" y="250" width="190" height="40" rx="6" fill="#fff" stroke="#b9c0ca" stroke-dasharray="5 4"/><text x="124" y="275">pedidos_v7_FINAL.xlsx</text></g>
-<g class="paper" style="transform:translate(30px,-60px) rotate(5deg)"><rect x="450" y="230" width="170" height="40" rx="6" fill="#fff" stroke="#b9c0ca" stroke-dasharray="5 4"/><text x="464" y="255">Correo del proveedor</text></g>
-<g class="paper" style="transform:translate(-20px,40px) rotate(4deg)"><rect x="250" y="420" width="170" height="40" rx="6" fill="#fff" stroke="#b9c0ca" stroke-dasharray="5 4"/><text x="264" y="445">certificado_3.1.pdf</text></g>
-<g class="paper" style="transform:translate(40px,30px) rotate(-4deg)"><rect x="480" y="390" width="160" height="40" rx="6" fill="#fff" stroke="#b9c0ca" stroke-dasharray="5 4"/><text x="494" y="415">manual_v2 (1).pdf</text></g>
-<g class="paper" style="transform:translate(-10px,-80px) rotate(3deg)"><rect x="290" y="300" width="190" height="40" rx="6" fill="#fff" stroke="#b9c0ca" stroke-dasharray="5 4"/><text x="304" y="325">Listado de equipos.docx</text></g>
-</g>
-<g class="lbl g"><line x1="235" y1="136" x2="235" y2="74" stroke="#13293d" stroke-width="1.2"/><rect x="125" y="38" width="220" height="36" rx="18"/><circle cx="146" cy="56" r="8"/>
-<text class="v v0" x="162" y="62">1.2 Silo</text><text class="v v1" x="162" y="62">1.2 Silo · 5/5</text><text class="v v2" x="162" y="62">1.2 Silo · 5/5</text></g>
-<g class="lbl o"><line x1="530" y1="210" x2="560" y2="148" stroke="#13293d" stroke-width="1.2"/><rect x="470" y="112" width="250" height="36" rx="18"/><circle cx="491" cy="130" r="8"/>
-<text class="v v0" x="507" y="136">2.1 Filtro</text><text class="v v1" x="507" y="136">2.1 Filtro · falta 1</text><text class="v v2" x="507" y="136">2.1 Filtro · 4/4</text></g>
-<g class="lbl o"><line x1="370" y1="517" x2="330" y2="542" stroke="#13293d" stroke-width="1.2"/><rect x="110" y="542" width="240" height="36" rx="18"/><circle cx="131" cy="560" r="8"/>
-<text class="v v0" x="147" y="566">3.1 Tolva</text><text class="v v1" x="147" y="566">3.1 Tolva · faltan 2</text><text class="v v2" x="147" y="566">3.1 Tolva · 3/3</text></g>
-<g class="dossier"><rect x="470" y="520" width="250" height="64" rx="12" fill="#13293d"/><text x="492" y="547" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#fff">Dossier final listo</text><text x="492" y="570" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#c9d3dd">3 de 3 equipos, con índice</text></g>
-<text x="710" y="612" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#6a7a8a">Datos ficticios</text>
-</svg></div>
-<ol class="steps-s">
-<li data-s="1"><p class="k">Hoy</p><h3>Cada papel en un sitio</h3><p>Pedidos en un Excel, certificados en el servidor, manuales en el correo. Para saber qué falta hay que revisarlo todo a mano.</p></li>
-<li data-s="2"><p class="k">Lo ordenamos</p><h3>Cada documento en su equipo</h3><p>Cargamos vuestra información como está montada la planta: cada posición, sus componentes y los documentos de cada uno.</p></li>
-<li data-s="3"><p class="k">Lo ves</p><h3>Lo que falta salta a la vista</h3><p>Verde si el equipo está completo, naranja si le falta algo. Sin abrir un solo Excel.</p></li>
-<li data-s="4"><p class="k">Lo completas</p><h3>Reclamas y se pone en verde</h3><p>El correo al proveedor sale redactado: lo copias y lo envías desde tu correo. Cuando responde, arrastras el documento, una persona de tu equipo lo revisa y el equipo se pone en verde.</p></li>
-<li data-s="5"><p class="k">Lo entregas</p><h3>El dossier, en un clic</h3><p>Ordenado por equipo, con índice y en el formato que pide tu cliente. Y si en un año alguien pide un certificado, lo encuentras por TAG, proveedor o número de serie en segundos.</p></li>
-</ol>
-</div>
-</div>
-</section>
-<section id="programa">
-<div class="wrap">
-<h2>Y además</h2>
-<ul class="feat">
-<li><b>Listados al momento</b><span>Equipos, instrumentos y certificados para inspecciones y manuales.</span></li>
-<li><b>Versiones y permisos</b><span>Enviado, comentado y aprobado, con registro de quién subió qué. Nunca entregas un documento viejo.</span></li>
-<li><b>Tu planta en 3D <span class="tag">Próximamente</span></b><span>Pulsa cada equipo de la planta y mira si su documentación está en regla.</span></li>
-</ul>
-<div class="ph">Hueco para la DEMO: capturas o un vídeo/GIF de 10-20 segundos del programa con datos ficticios (Lluc). Y, cuando esté, una imagen de la planta 3D.</div>
 </div>
 </section>
 
@@ -371,7 +463,7 @@ footer a{color:var(--muted)}
 </div>
 </section>
 
-<section id="diferencia">
+<section id="diferencia" class="tint">
 <div class="wrap">
 <h2>Qué cambia frente a lo que usáis hoy</h2>
 <p class="intro">Un gestor documental guarda archivos. Nosotros ordenamos la información como está montada tu planta y la dejamos funcionando.</p>
@@ -435,12 +527,12 @@ footer a{color:var(--muted)}
 </div>
 </section>
 
-<section id="contacto" class="final">
+<section id="contacto" class="final dark-band">
 <div class="wrap">
 <h2>Hablemos 30 minutos</h2>
 <p class="intro">Nos cuentas cómo lleváis la documentación y te enseñamos el programa. Si encaja, agendamos la auditoría gratuita para ver vuestro caso al detalle. Sin compromiso.</p>
 <a class="btn" href="https://calendar.app.google/22H4b2j5CcgmZA5b8" target="_blank" rel="noopener">Elige día y hora</a>
-<p style="color:var(--muted);font-size:15px;margin-top:16px">¿Prefieres escribirnos? <a href="mailto:nagiAi.Apps@gmail.com?subject=Documentaci%C3%B3n%20de%20planta">nagiAi.Apps@gmail.com</a></p>
+<p class="mailto">¿Prefieres escribirnos? <a href="mailto:nagiAi.Apps@gmail.com?subject=Documentaci%C3%B3n%20de%20planta">nagiAi.Apps@gmail.com</a></p>
 </div>
 </section>
 </main>
@@ -457,11 +549,14 @@ footer a{color:var(--muted)}
 const $=id=>document.getElementById(id);
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const eur=n=>fmt(n)+' €';
+let cur=0,raf;
+function countTo(el,to){cancelAnimationFrame(raf);const from=cur,t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:500;
+ const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-k,3);cur=from+(to-from)*e;el.textContent=eur(cur);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function calc(){
  const h=+$('h').value,p=+$('p').value,s=+$('s').value,c=+$('c').value;
  $('ho').textContent=h+' h';$('po').textContent=p;$('so').textContent=s.toLocaleString('es-ES');$('co').textContent=c+' €';
  const hDossier=s*40*p,hTot=h*46+hDossier,j=hTot/1760;
- $('total').textContent=eur(hTot*c);
+ countTo($('total'),hTot*c);
  $('horas').textContent=fmt(hTot)+' h';
  $('jornadas').textContent=j.toLocaleString('es-ES',{maximumFractionDigits:1})+(j<1.05?' persona a jornada completa':' personas a jornada completa');
  $('dossier').textContent=eur(hDossier*c);
@@ -476,6 +571,25 @@ if(pl&&'IntersectionObserver' in window){
  items.forEach(x=>io.observe(x));items[0].classList.add('on');
 }else{items.forEach(x=>x.classList.add('on'));if(pl)pl.dataset.s='5'}
 }
+</script>
+<script>
+{const v=document.getElementById('demo');
+if(v)v.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.4}).observe(v);
+}}
+</script>
+<script>
+{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hd=document.querySelector('header.top');
+addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>8),{passive:true});
+// retardos escalonados
+document.querySelectorAll('.mapa .col').forEach((c,ci)=>{const base=ci===1?.6:ci===0?0:1.4;c.querySelectorAll('.col-t,.nd').forEach((n,i)=>n.style.setProperty('--d',(base+i*.12)+'s'))});
+document.querySelectorAll('.core .nd i').forEach((n,i)=>n.style.setProperty('--l',(1.2+i*.6)+'s'));
+const groups=['.extras > .extra','.phase','.steps > .card','.cmp-wrap','.calc > *','.people .person','#faq details'];
+groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*.1)+'s')}));
+const els=document.querySelectorAll('.rv,.mapa,.proof,.phases');
+if(rm||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))}}
 </script>
 </body>
 </html>
