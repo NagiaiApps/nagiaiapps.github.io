@@ -34,14 +34,31 @@ header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);bor
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em;color:var(--navy)}
 .logo span{color:inherit}
-.bar nav{display:flex;gap:20px;align-items:center;font-size:15px}
-.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav{display:flex;gap:18px;align-items:center;font-size:15px}
+@media(max-width:1000px) and (min-width:721px){.bar nav a[href="#diferencia"]{display:none}}
+@media(max-width:900px) and (min-width:721px){.bar nav a[href="#problema"],.bar nav a[href="#calculadora"]{display:none}}
+.bar nav a{text-decoration:none;color:var(--muted);white-space:nowrap}
+.logo div{white-space:nowrap}
 .bar nav a:hover{color:var(--ink)}
 .btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;padding:13px 24px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
 .btn:hover{filter:brightness(1.07)}
 .btn.small{padding:8px 16px;font-size:15px}
 .btn.ghost{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--navy)}
 .bar nav .btn.small{background:var(--navy)}
+.bar nav a.tst{color:var(--navy);font-weight:600;padding:6px 13px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
+.bar nav a.tst:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.t-corto{display:none}
+.testi{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:stretch}
+.testi .hueco{border:1.5px dashed #c9d3de;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:var(--muted)}
+.testi .hueco b{color:var(--navy);font-size:18px}
+.testi .hueco .fuentes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.testi .hueco .fuentes span{font-size:14px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.testi .ser{background:var(--soft);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.testi .ser b{font-size:20px;color:var(--navy)}
+.testi .ser p{margin:0;color:var(--muted)}
+.testi .ser .btn{align-self:flex-start;margin-top:6px}
+@media(max-width:860px){.testi{grid-template-columns:1fr}}
+@media(max-width:480px){.bar{gap:10px}.bar nav{gap:8px}.logo{font-size:18px}.bar nav a.tst{padding:6px 10px;font-size:14px}.bar nav .btn.small{padding:8px 13px;font-size:14px}.t-largo{display:none}.t-corto{display:inline}}
 .hero{padding:56px 0 56px;background:#fff}
 .hero h1{max-width:20ch}.hero .lead{max-width:60ch}
 .demo{margin:40px 0 0}
@@ -208,7 +225,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted)}
 @media(max-width:860px){.hero-grid,.calc{grid-template-columns:1fr}}
-@media(max-width:720px){.bar nav a:not(.btn){display:none}.hero{padding:52px 0 44px}section{padding:56px 0}}
+@media(max-width:720px){.bar nav a:not(.btn):not(.tst){display:none}.hero{padding:52px 0 44px}section{padding:56px 0}}
 
 /* Detalles: papel de plano, cajetín y bandas */
 :root{--grid:rgba(19,41,61,.055);--tint:#f3f6f9}
@@ -349,7 +366,8 @@ section.dark-band{border-top:0;color:#fff;background:
 <a href="#calculadora">Calculadora</a>
 <a href="#diferencia">Qué cambia</a>
 <a href="#faq">Preguntas</a>
-<a class="btn small" href="#contacto">Reserva una llamada</a>
+<a class="tst" href="#testimonios">Testimonios</a>
+<a class="btn small" href="#contacto"><span class="t-largo">Reserva una llamada</span><span class="t-corto">Llamada</span></a>
 </nav>
 </div>
 </header>
@@ -509,6 +527,17 @@ section.dark-band{border-top:0;color:#fff;background:
 <div class="people">
 <div class="person"><div class="avatar has"><img src="img/lluc.jpg" alt="Lluc" width="300" height="300"></div><b>Lluc</b><span>Ingeniero · Producto y parte técnica</span><br><a href="https://www.linkedin.com/in/lluc-diaz-rosello" target="_blank" rel="noopener">LinkedIn</a></div>
 <div class="person"><div class="avatar has"><img src="img/cristian.jpg" alt="Cristian" width="300" height="300"></div><b>Cristian</b><span>Implantación y clientes</span></div>
+</div>
+</div>
+</section>
+
+<section id="testimonios">
+<div class="wrap">
+<h2>Testimonios</h2>
+<p class="intro">Estamos empezando con las primeras ingenierías. Aquí publicaremos lo que nos cuenten, en vídeo y por escrito, tal como nos lo digan.</p>
+<div class="testi">
+<div class="hueco"><b>Aún no hay testimonios publicados</b><span>Los primeros llegarán de las ingenierías que prueben el programa con un proyecto suyo. Los enlazaremos aquí.</span><div class="fuentes"><span>Vídeo</span><span>Google</span><span>Trustpilot</span></div></div>
+<div class="ser"><b>¿Quieres ser de las primeras?</b><p>Cargamos un proyecto vuestro, lo probáis con vuestro equipo y nos contáis qué os ha parecido.</p><a class="btn" href="#contacto">Hablemos</a></div>
 </div>
 </div>
 </section>
