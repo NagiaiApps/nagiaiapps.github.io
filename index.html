@@ -255,6 +255,19 @@ section.blueprint{border-top:0;background:
  repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px),var(--tint)}
 .extras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:860px){.extras{grid-template-columns:1fr}}
+/* demo 2D/3D (18/12/2026) */
+.demo3d .marco{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 48px -28px rgba(19,41,61,.45);background:#dfe3e7}
+.demo3d .marco img{display:block;width:100%;height:auto}
+.demo3d .acciones{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+.demo3d .miniaturas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.demo3d figure{margin:0}
+.demo3d figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.demo3d figcaption{font-size:14.5px;color:var(--muted);margin-top:6px}
+.demo3d .nota{font-size:13.5px;color:var(--muted);margin-top:14px}
+.demo3d .puntos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 26px;padding:0;list-style:none}
+.demo3d .puntos li{font-size:16px;color:var(--muted)}.demo3d .puntos b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+@media(max-width:860px){.demo3d .miniaturas,.demo3d .puntos{grid-template-columns:1fr}}
+
 .extra{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 16px 32px -24px rgba(19,41,61,.35)}
 .extra h3{margin:18px 0 8px;font-size:19px;line-height:1.3}
 .extra p{margin:0;color:var(--muted);font-size:16px}
@@ -425,6 +438,25 @@ section.dark-band{border-top:0;color:#fff;background:
 <p class="mapa-nota">Ningún documento cuenta como entregado sin que una persona de tu equipo lo revise.</p>
 </div>
 </section>
+<section id="planta-3d" class="demo3d">
+<div class="wrap">
+<h2>Tu planta en 2D y 3D, con su documentación</h2>
+<p class="intro">Pulsa cualquier equipo del diagrama o del modelo 3D y a su lado ves su documentación: lo que ya está vinculado, lo que se ha pedido al proveedor y lo que falta. Es un ejemplo con una planta química inventada.</p>
+<ul class="puntos">
+<li><b>Cada pieza es un componente</b>El cuerpo de un reactor, su motor, su disco de ruptura, una bomba o un instrumento: cada uno abre sus propios documentos.</li>
+<li><b>Lo que falta, a la vista</b>Las piezas sin documentación se marcan en rojo, y puedes filtrar la planta por estado.</li>
+<li><b>El 2D y el 3D, conectados</b>Del diagrama de proceso a la implantación con un clic, siempre en el mismo equipo.</li>
+</ul>
+<div class="marco"><img src="img/demo/planta-general.jpg" srcset="img/demo/planta-general-960.jpg 960w, img/demo/planta-general.jpg 1920w" sizes="(max-width:1100px) 100vw, 1060px" width="1920" height="1080" loading="lazy" alt="Render de una planta química de ejemplo: parque de tanques, estructura de reactores, columna de recuperación de disolvente, lavador de gases y servicios"></div>
+<div class="acciones"><a class="btn" href="demo/q-2701/implantacion_3d.html" target="_blank" rel="noopener">Abrir la demo 3D</a><a class="btn ghost" href="demo/q-2701/diagrama.html" target="_blank" rel="noopener">Ver el diagrama 2D</a></div>
+<div class="miniaturas">
+<figure><img src="img/demo/planta-reactores.jpg" width="960" height="540" loading="lazy" alt="Detalle de la estructura de reactores"><figcaption>Reactores y su estructura</figcaption></figure>
+<figure><img src="img/demo/planta-separacion.jpg" width="960" height="540" loading="lazy" alt="Detalle de la columna de recuperación de disolvente y el lavador de gases"><figcaption>Separación y tratamiento de gases</figcaption></figure>
+<figure><img src="img/demo/planta-tanques.jpg" width="960" height="540" loading="lazy" alt="Detalle del parque de tanques en su cubeto"><figcaption>Parque de tanques</figcaption></figure>
+</div>
+<p class="nota">Ejemplo ficticio: planta, empresa, proveedores y documentos inventados. La demo 3D se ve mejor en ordenador.</p>
+</div>
+</section>
 <section id="programa" class="blueprint">
 <div class="wrap">
 <h2>Y además</h2>
@@ -432,7 +464,7 @@ section.dark-band{border-top:0;color:#fff;background:
 <div class="extras">
 <div class="extra"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 11h12M10 16h12M10 21h8"/></svg></div><h3>Listados al momento</h3><p>Equipos, instrumentos y certificados, listos para una inspección o para los manuales.</p></div>
 <div class="extra"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h12l6 6v16H8z"/><path d="M20 5v6h6"/><path d="M12 19l3 3 6-7"/></svg></div><h3>Versiones y permisos</h3><p>Enviado, comentado y aprobado, con registro de quién subió qué. Nunca entregas un documento viejo.</p></div>
-<div class="extra dark"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l11 6.5-11 6.5L5 10.5z"/><path d="M5 10.5v12L16 29V17M27 10.5v12L16 29"/></svg></div><h3>Tu planta en 3D <span class="tag">Próximamente</span></h3><p>Pulsa cada equipo de la planta y mira si su documentación está en regla.</p></div>
+<div class="extra dark"><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l11 6.5-11 6.5L5 10.5z"/><path d="M5 10.5v12L16 29V17M27 10.5v12L16 29"/></svg></div><h3>Tu planta en 2D y 3D</h3><p>Pulsa cada equipo de la planta y mira si su documentación está en regla. <a href="#planta-3d">Ver el ejemplo</a></p></div>
 </div>
 </div>
 </section>
